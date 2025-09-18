@@ -1,0 +1,81 @@
+<!-- zimbabwe_map_styled.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Zimbabwe Interactive Map</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f2f2f2;
+            color: #333;
+        }
+
+        header {
+            background: #0b51d4;
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            font-size: 24px;
+        }
+
+        #map {
+            height: 90vh;
+            width: 100%;
+            border-top: 3px solid #0d23a3;
+        }
+
+        .leaflet-popup-content {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Zimbabwe Interactive Map</h1>
+</header>
+
+<div id="map"></div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+    var map = L.map('map').setView([-19.0154, 29.1549], 6);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; Covenant Marques'
+    }).addTo(map);
+
+    var cities = {
+        "Harare": [-17.8292, 31.0522],
+        "Bulawayo": [-20.15, 28.58],
+        "Mutare": [-18.97, 32.67],
+        "Gweru": [-19.45, 29.82]
+    };
+
+    for (var city in cities) {
+        L.marker(cities[city]).addTo(map)
+            .bindPopup(`<b>${city}</b>`);
+    }
+</script>
+
+</body>
+</html>
